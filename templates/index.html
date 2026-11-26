@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuduh Menuduh - Game Impostor Kata</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #151c2c;
+      --input-bg: #1e293b;
+      --accent: #6366f1;
+      --secondary: #4f46e5;
+      --danger: #ff3366;
+      --success: #00e676;
+      --info: #3b82f6;
+      --text: #f8fafc;
+      --muted: #f7fbff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 640px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      color: #a5b4fc;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .error-box {
+      background: rgba(255, 51, 102, 0.16);
+      border: 1px solid var(--danger);
+      color: #ffd6e0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .names-grid input {
+      margin-bottom: 0;
+      font-size: 13px;
+      padding: 9px 10px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+    }
+
+    .btn-ghost {
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .center-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .big-name {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--info);
+      margin: 12px 0;
+    }
+
+    .secret-card {
+      flex: 1;
+      border-radius: 14px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 12px;
+    }
+
+    .card-player {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .card-avatar {
+      font-size: 62px;
+      line-height: 1.1;
+    }
+
+    .card-cover {
+      width: 100%;
+      background: #1a1030;
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+
+    .cover-icon {
+      font-size: 34px;
+      margin-bottom: 4px;
+    }
+
+    .cover-cat {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #fff;
+    }
+
+    .cover-word {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 8px;
+      min-height: 36px;
+      color: #fff;
+    }
+
+    .peek-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .order-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .order-list {
+      color: var(--info);
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .vote-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--input-bg);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vote-item input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .result-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin: 6px 0 14px;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .word-line {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .role-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stack-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    {% if screen == "setup" %}
+      <form method="POST" action="{{ url_for('start') }}" style="display:flex; flex-direction:column; flex:1; justify-content:space-between;">
+        <div>
+          <div class="brand-title">TUDUH MENUDUH</div>
+          <div class="subtitle">Satu layar, semua ikut main di browser!</div>
+
+          <label for="player-count">Jumlah Pemain (3–10):</label>
+          <input id="player-count" name="player_count" type="number" min="3" max="10" value="{{ player_count }}" />
+
+          <label for="imp-count">Jumlah Impostor:</label>
+          <select id="imp-count" name="imp_count">
+            <option value="1" {% if imp_count == 1 %}selected{% endif %}>1 Impostor</option>
+            <option value="2" {% if imp_count == 2 %}selected{% endif %}>2 Impostor (jika pemain ≥ 4)</option>
+          </select>
+
+          <label for="category-select">Kategori Kata:</label>
+          <select id="category-select" name="category">
+            {% for key, label in categories.items() %}
+              <option value="{{ key }}" {% if category_choice == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+
+          <label>Nama-nama Pemain (isi sesuai jumlah pemain):</label>
+          <div class="names-grid">
+            {% for i in slots %}
+              <input type="text" name="name_{{ i }}" value="{{ names[i] }}" placeholder="Pemain {{ i + 1 }}" />
+            {% endfor %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Mulai Game</button>
+      </form>
+
+    {% elif screen == "pass" %}
+      <div class="center-box">
+        <div style="font-size: 13px; color: var(--muted);">Giliran Pemain</div>
+        <div class="big-name">{{ player.nama }}</div>
+        <div style="font-size: 14px;">Berikan perangkat ini ke {{ player.nama }}.</div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 10px;">
+          Pastikan pemain lain tidak mengintip layar!
+        </div>
+      </div>
+      <a href="{{ url_for('card') }}" class="btn">Saya Adalah {{ player.nama }}</a>
+
+    {% elif screen == "card" %}
+      <div class="subtitle" style="margin-bottom: 4px;">Klik tombol di bawah untuk intip / tutup kartu!</div>
+      <div class="secret-card" style="background: {{ player.color }};">
+        <div class="card-player">{{ player.nama }}</div>
+        <div class="card-avatar">{{ player.avatar }}</div>
+        <div class="card-cover">
+          {% if revealed %}
+            <div class="cover-icon">{% if player.is_impostor %}🕵️{% else %}👥{% endif %}</div>
+            <div class="cover-cat">KATEGORI: {{ category_name }}</div>
+            <div class="cover-word" style="color: {% if player.is_impostor %}#ff3366{% else %}#ffffff{% endif %};">
+              {{ player.kata | upper }}
+            </div>
+            <a href="{{ url_for('card') }}" class="peek-link">🔒 Tutup Kartu</a>
+          {% else %}
+            <div class="cover-icon">🔒</div>
+            <div class="cover-cat">KARTU TERTUTUP</div>
+            <div class="cover-word"></div>
+            <a href="{{ url_for('card', peek=1) }}" class="peek-link">👁️ Intip Kata Rahasia</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <form method="POST" action="{{ url_for('next_turn') }}">
+        <button type="submit" class="btn btn-secondary">Selesai & Lanjut</button>
+      </form>
+
+    {% elif screen == "discussion" %}
+      <div>
+        <div class="brand-title" style="font-size: 22px; color: var(--text);">Babak Diskusi</div>
+        <div class="subtitle">Berikan 1 kata petunjuk secara bergantian!</div>
+
+        <div class="order-box">
+          <div style="font-size: 12px; font-weight: 700; color: var(--muted);">Urutan Bicara:</div>
+          <div class="order-list">{{ speaking_order | join("  ➔  ") }}</div>
+        </div>
+
+        <div style="background: var(--input-bg); border-radius: 12px; padding: 14px; font-size: 13px; color: var(--muted); text-align: center;">
+          Diskusikan petunjuk tiap pemain, lalu tekan tombol voting di bawah jika sudah siap menuduh.
+        </div>
+      </div>
+
+      <a href="{{ url_for('voting') }}" class="btn btn-danger">Mulai Voting</a>
+
+    {% elif screen == "voting" %}
+      <form method="POST" action="{{ url_for('vote') }}" style="display:flex; flex-direction:column; flex:1; justify-content:space-between;">
+        <div>
+          <div class="brand-title" style="font-size: 22px; color: var(--text);">Tuduh Impostor!</div>
+          <div class="subtitle">Siapa yang dicurigai sebagai Impostor?</div>
+
+          {% for p in players %}
+            <label class="vote-item">
+              <input type="radio" name="accused_id" value="{{ p.id }}" />
+              <span>{{ p.nama }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-danger">Tentukan Hasil</button>
+      </form>
+
+    {% elif screen == "result" %}
+      <div>
+        <div class="result-title" style="color: {% if result.civilian_wins %}var(--success){% else %}var(--danger){% endif %};">
+          {{ result.title }}
+        </div>
+        <div class="result-sub">{{ result.subtitle }}</div>
+
+        <div class="summary-box">
+          <div class="word-line" style="color: var(--info);">Kata Warga: {{ result.pair.civilian }}</div>
+          <div class="word-line" style="color: var(--danger);">Kata Impostor: {{ result.pair.impostor }}</div>
+          <div style="font-size: 12px; font-weight: 700; color: var(--muted); margin: 8px 0 4px;">
+            Peran Pemain:
+          </div>
+
+          {% for p in result.players %}
+            <div class="role-row">
+              <span>{{ p.nama }}</span>
+              <strong style="color: {% if p.is_impostor %}var(--danger){% else %}var(--success){% endif %};">
+                {% if p.is_impostor %}IMPOSTOR{% else %}WARGA{% endif %} ({{ p.kata }})
+              </strong>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="stack-actions">
+        <form method="POST" action="{{ url_for('replay') }}">
+          <button type="submit" class="btn">Main Lagi (Pengaturan Sama)</button>
+        </form>
+        <a href="{{ url_for('setup') }}" class="btn btn-ghost">Ubah Pengaturan</a>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
