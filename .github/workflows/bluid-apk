@@ -1,0 +1,36 @@
+name: Build Game
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install buildozer cython==0.29.36 virtualenv setuptools wheel
+
+      - name: Build Android APK with Buildozer
+        run: |
+          cd BlameGame_kel4
+          buildozer init
+          buildozer -v android debug
+
+
+### Langkah 2: Simpan File Workflow ke GitHub
+* Gulir halaman ke bawah sampai terlihat tombol hijau **Commit changes...**
+* Klik **Commit changes...**, lalu klik **Commit changes** di kotak konfirmasi yang muncul
+
+---
+
+Silakan tempel kode di atas lalu simpan filenya dulu. Setelah tersimpan, kita cek bersama di tab **Actions** supaya proses build `.apk`-nya bisa dijalankan.
